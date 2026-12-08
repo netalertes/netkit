@@ -1,0 +1,14 @@
+# Tus datos: nunca se suben al repositorio
+inventory.csv
+backups/
+cambios/
+inventario/
+*.log
+*.env
+lab.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+dist/

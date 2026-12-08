@@ -1,0 +1,18 @@
+# Ejemplo para mass_change.py: configurar el mismo servidor NTP en equipos de varios fabricantes.
+# Primero simula:  python3 mass_change.py -c examples/cambio_ntp.cmds -g acceso
+# Después aplica:  python3 mass_change.py -c examples/cambio_ntp.cmds -g acceso --apply --save
+
+[cisco_ios]
+ntp server 10.0.0.1
+[cisco_xe]
+ntp server 10.0.0.1
+[cisco_nxos]
+ntp server 10.0.0.1 use-vrf management
+[extreme_exos]
+configure sntp-client primary 10.0.0.1 vr VR-Default
+enable sntp-client
+[huawei]
+ntp-service unicast-server 10.0.0.1
+[aruba_aoscx]
+ntp server 10.0.0.1 iburst
+ntp enable

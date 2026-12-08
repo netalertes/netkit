@@ -1,0 +1,3 @@
+netmiko>=4.3
+# Paramiko 3.x: mantiene compatibilidad con equipos que solo ofrecen claves SSH antiguas (DSA, RSA con SHA-1)
+paramiko>=3.5,<4

@@ -1,0 +1,9 @@
+# name,host,device_type,port,command,group   (las líneas con # se ignoran; sin contraseñas aquí)
+name,host,device_type,port,command,group
+core-sw-01,10.0.0.1,cisco_xe,22,,core
+dc-leaf-01,10.0.0.11,cisco_nxos,22,,datacenter
+acc-sw-planta1,10.0.10.21,extreme_exos,22,,acceso
+acc-sw-planta2,10.0.10.22,huawei,22,,acceso
+acc-sw-almacen,10.0.10.23,hp_procurve,22,,acceso
+wlc-01,10.0.20.5,aruba_os,22,,wifi
+fw-perimetro,10.0.0.254,fortinet,22,show full-configuration,seguridad
