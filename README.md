@@ -216,6 +216,28 @@ Cada hallazgo incluye **cómo corregirlo** con el comando del fabricante. Son or
 
 Sale con código 1 si hay hallazgos de gravedad ALTA. Son comprobaciones de buenas prácticas sobre el texto de la configuración, no un escáner de vulnerabilidades.
 
+## netbox_sync.py · Sincronización con NetBox
+
+Para quien usa [NetBox](https://github.com/netbox-community/netbox) como fuente de verdad. Funciona en los dos sentidos y no necesita instalar nada más (solo la librería estándar de Python). Las configuraciones siguen en git: en NetBox solo se apunta la fecha de la última copia.
+
+```bash
+export NETBOX_URL=https://netbox.ejemplo.local
+export NETBOX_TOKEN=...      # en Windows: $env:NETBOX_TOKEN = "..."  (si no lo pones, se pide al ejecutar)
+
+# NetBox → NetKit: genera el inventario a partir de los equipos de NetBox (solo lectura)
+python3 netbox_sync.py exportar -o inventory.csv --site hospital-1 --group-by role
+
+# NetKit → NetBox: vuelca número de serie, versión y fecha de la última copia
+python3 netbox_sync.py preparar --apply                                       # una vez: crea los campos personalizados
+python3 netbox_sync.py importar -i inventario/2027-01-20/inventario.csv          # simulación: muestra los cambios
+python3 netbox_sync.py importar -i inventario/2027-01-20/inventario.csv --apply  # los aplica
+```
+
+- **exportar** toma la IP principal de cada equipo y deduce el `device_type` de Netmiko por la plataforma o el fabricante (o del campo personalizado `netkit_device_type`, si existe, que manda sobre lo demás). Los equipos sin IP principal o con plataforma desconocida salen comentados al principio del CSV, con el motivo.
+- **importar** solo actualiza los equipos que ya existen. Con `--create --site <slug>` da de alta los que faltan, con su fabricante, modelo, rol y plataforma, y una interfaz virtual `gestion` con la IP de gestión como IP principal. NetKit no crea sitios.
+- Sin `--apply` no se toca NetBox. Para exportar basta un token de solo lectura; usa uno de escritura solo para importar.
+- Pensado para la API de NetBox 4.x; también debería funcionar con 3.6 o posterior.
+
 ---
 
 ## Equipos antiguos (error "no acceptable host key")
@@ -227,7 +249,7 @@ NetKit ya instala por defecto una versión de Paramiko compatible con esos equip
 ## Flujo recomendado
 
 1. **Cada noche:** `backup_configs.py --git` + `audit_config.py -f html` sobre la copia del día.
-2. **Cada semana:** `inventory.py` y carga en el bot con `/importar` para recibir solo las vulnerabilidades que afectan a tus versiones.
+2. **Cada semana:** `inventory.py` y carga en el bot con `/importar` para recibir solo las vulnerabilidades que afectan a tus versiones. Si usas NetBox, `netbox_sync.py importar --apply` para mantenerlo al día.
 3. **En cada cambio:** `mass_change.py` (simulación → aplicar) y `compare_configs.py --device` para documentar el antes y el después.
 
 ## Licencia, dudas y contribuciones

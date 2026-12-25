@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## 1.1.0 · sin publicar
+- **Nuevo:** `netbox_sync.py`, sincronización con NetBox en los dos sentidos: genera el inventario de NetKit desde NetBox (`exportar`) y vuelca en NetBox el número de serie, la versión y la fecha de la última copia (`importar`, con simulación por defecto y alta opcional de equipos). Idea propuesta por la comunidad en LinkedIn.
+
 ## 1.0.0 · 2026-12
 Primera versión pública, como software libre (licencia MIT).
 

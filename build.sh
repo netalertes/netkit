@@ -9,7 +9,7 @@ fi
 python3 -m unittest discover -s tests -q > /tmp/netkit-tests.log 2>&1 || { cat /tmp/netkit-tests.log; exit 1; }
 rm -rf dist && mkdir -p dist/netkit-$VER
 cp -r README.md LICENSE .gitignore CHANGELOG.md VERSION requirements.txt inventory.example.csv \
-      backup_configs.py inventory.py mass_change.py compare_configs.py audit_config.py containerlab_inventory.py examples tests dist/netkit-$VER/
+      backup_configs.py inventory.py mass_change.py compare_configs.py audit_config.py containerlab_inventory.py netbox_sync.py examples tests dist/netkit-$VER/
 find dist -name __pycache__ -prune -exec rm -rf {} +
 (cd dist && zip -qr netkit-$VER.zip netkit-$VER && rm -rf netkit-$VER)
 echo "Listo: dist/netkit-$VER.zip"
