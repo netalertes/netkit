@@ -240,6 +240,10 @@ class TestHttpClient(unittest.TestCase):
         self.assertEqual([d["name"] for d in devs], ["sw01", "sw02", "sw03", "sw04"])
         self.assertTrue(all(a == "Token TOKEN123" for a in self.srv.auth))
 
+    def test_auth_header_v1_v2(self):
+        self.assertEqual(ns.NetBox("http://x", "abc123").auth_header(), "Token abc123")
+        self.assertEqual(ns.NetBox("http://x", "nbt_k1.s3cr3t").auth_header(), "Bearer nbt_k1.s3cr3t")
+
     def test_403_message(self):
         with self.assertRaises(ns.NetBoxError) as cm:
             self.nb.get("/extras/custom-fields/")

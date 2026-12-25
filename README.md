@@ -236,7 +236,8 @@ python3 netbox_sync.py importar -i inventario/2027-01-20/inventario.csv --apply 
 - **exportar** toma la IP principal de cada equipo y deduce el `device_type` de Netmiko por la plataforma o el fabricante (o del campo personalizado `netkit_device_type`, si existe, que manda sobre lo demás). Los equipos sin IP principal o con plataforma desconocida salen comentados al principio del CSV, con el motivo.
 - **importar** solo actualiza los equipos que ya existen. Con `--create --site <slug>` da de alta los que faltan, con su fabricante, modelo, rol y plataforma, y una interfaz virtual `gestion` con la IP de gestión como IP principal. NetKit no crea sitios.
 - Sin `--apply` no se toca NetBox. Para exportar basta un token de solo lectura; usa uno de escritura solo para importar.
-- Pensado para la API de NetBox 4.x; también debería funcionar con 3.6 o posterior.
+- Vale tanto el token v2 de NetBox 4.5 o posterior (`nbt_…`, cópialo entero) como el v1 antiguo.
+- Probado con NetBox 4.7; también debería funcionar con 3.6 o posterior.
 
 ---
 

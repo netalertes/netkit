@@ -123,7 +123,7 @@ class NetBox:
             url = self.base + url
         body = json.dumps(data).encode() if data is not None else None
         req = urllib.request.Request(url, data=body, method=method, headers={
-            "Authorization": f"Token {self.token}", "Accept": "application/json",
+            "Authorization": self.auth_header(), "Accept": "application/json",
             "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=self.timeout, context=self.ctx) as r:
@@ -132,10 +132,14 @@ class NetBox:
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:400]
             if e.code == 403:
-                raise NetBoxError(f"{method} {url}: sin permiso (403). ¿El token es válido y tiene escritura?") from e
+                raise NetBoxError(f"{method} {url}: sin permiso (403). ¿El token es válido, completo (nbt_…) y con escritura?") from e
             raise NetBoxError(f"{method} {url}: HTTP {e.code} {detail}") from e
         except urllib.error.URLError as e:
             raise NetBoxError(f"No se puede conectar con NetBox ({url}): {e.reason}") from e
+
+    def auth_header(self) -> str:
+        """Tokens v2 de NetBox 4.5+ (nbt_<clave>.<secreto>) van con Bearer; los v1 antiguos, con Token."""
+        return f"Bearer {self.token}" if self.token.startswith("nbt_") else f"Token {self.token}"
 
     def get(self, path: str, **params) -> dict:
         q = urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")}, doseq=True)
@@ -447,8 +451,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n{c['crear']} a crear · {c['actualizar']} a actualizar · {c['igual']} sin cambios · {c['omitir']} omitidos")
         if not args.apply and (c["crear"] or c["actualizar"]):
             print("Simulación: no se ha tocado NetBox. Repite con --apply para aplicar.")
-        elif args.apply:
+        elif c["crear"] or c["actualizar"]:
             print("Aplicado en NetBox.")
+        else:
+            print("Nada que cambiar en NetBox.")
         return 0
     except NetBoxError as err:
         print(f"Error: {err}", file=sys.stderr)
