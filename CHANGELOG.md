@@ -7,7 +7,7 @@ Primera versión pública, como software libre (licencia MIT).
 - **Auditoría:** cada hallazgo incluye cómo corregirlo; nuevo informe HTML (`-f html`); los fabricantes no soportados salen como «no auditado» y no cuentan como hallazgos.
 - **Copias:** si repites la copia el mismo día, se compara con la anterior de ese día y detecta los cambios.
 
-- **Windows:** instrucciones de instalación y de credenciales en PowerShell.
+- **Windows:** probado en Windows; instrucciones de instalación paso a paso (Python, permisos de PowerShell, carpeta de trabajo) y de credenciales en PowerShell.
 - **`.gitignore`** que excluye el inventario, las copias y los informes, para no subir datos de tu red por error.
 
 - **Nuevo:** `inventory.py`, inventario de modelo, versión y número de serie, con resumen de versiones y exportación para @NetAlertES_bot (`/importar`).

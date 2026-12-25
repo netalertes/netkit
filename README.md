@@ -35,7 +35,15 @@ pip install -r requirements.txt          # instala las librerías (Netmiko para 
 python3 -m unittest discover -s tests    # comprobación: al final debe poner OK
 ```
 
-> **Windows (PowerShell):** `py -m venv .venv` · `.venv\Scripts\Activate.ps1` (si da error de permisos: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) · `pip install -r requirements.txt` · `py -m unittest discover -s tests`. En Windows escribe `py` donde este README pone `python3`.
+> **Windows (PowerShell):**
+> 1. **Python:** Windows no lo trae. Instálalo desde [python.org](https://www.python.org/downloads/windows/) marcando **«Add python.exe to PATH»**, o con `winget install Python.Python.3.12`. Después **cierra y vuelve a abrir PowerShell** y comprueba que funciona con `py --version`.
+> 2. Abre **PowerShell normal**: no hace falta ejecutarlo como administrador, y si lo haces empieza en `C:\Windows\system32`. Entra primero en la carpeta de NetKit, por ejemplo `cd C:\netkit\netkit-1.0.0`.
+> 3. Solo la primera vez, permite los scripts del entorno: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (contesta **S**).
+> 4. `py -m venv .venv` · `.venv\Scripts\Activate.ps1` · `pip install -r requirements.txt` · `python -m unittest discover -s tests`
+>
+> Con el entorno activado (verás `(.venv)` al principio de la línea), escribe `python` donde este README pone `python3`, y `\` en lugar de `/` en las rutas.
+>
+> Si `py` sigue sin reconocerse, usa la ruta completa para crear el entorno: `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv`. Una vez activado, ya funciona `python`.
 
 ### 2. Decir qué equipos tienes
 
